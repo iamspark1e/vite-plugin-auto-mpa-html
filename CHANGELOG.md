@@ -1,3 +1,9 @@
+## [1.4.2](https://github.com/iamspark1e/vite-plugin-auto-mpa-html/compare/v1.4.1...v1.4.2) (2026-12-30)
+
+### Bug Fixes
+
+* Fix Windows development server 404s for nested pages in both default and experimental modes. Nested directory links and fallback routes now use forward slashes ([#62](https://github.com/iamspark1e/vite-plugin-auto-mpa-html/issues/62)).
+
 ## [1.4.1](https://github.com/iamspark1e/vite-plugin-auto-mpa-html/compare/v1.4.0...v1.4.1) (2026-10-26)
 ## [1.4.0-rc.2] - 2026-07-30
 
