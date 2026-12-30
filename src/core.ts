@@ -43,7 +43,7 @@ export default class Entries {
         for (let i = 0; i < files.length; i++) {
             const dirname = path.dirname(files[i]);
             const fullDirname: EntryPath = {
-                value: dirname,
+                value: dirname.split(path.sep).join("/"),
                 abs: path.resolve(rootDir, dirname),
                 __options: {
                     configName: pluginOption.configName || this.configName,

@@ -1,5 +1,6 @@
 
 import { describe, it, expect, beforeAll, afterEach, vi } from "vitest";
+import path from "node:path";
 import Entries from "../src/core";
 import type { MergedPluginOption } from "../src/types";
 import { HandlebarsEngine } from "../src/template-engine";
@@ -24,6 +25,13 @@ describe("Test base function - generate entries", () => {
     expect(entries).toSatisfy((entries: Entries) => {
       return Boolean(entries.entries.find(path => path.value === "."))
     });
+  });
+
+  it("uses URL separators for nested entries and native paths for files", () => {
+    expect(entries.entries).toContainEqual(expect.objectContaining({
+      value: "subdir/nested",
+      abs: path.resolve("tests/example/src", "subdir", "nested"),
+    }));
   });
 
   it("nested folder should be captured", () => {

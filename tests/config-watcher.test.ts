@@ -86,8 +86,8 @@ describe('Config Watcher', () => {
   it('should log watched files count', () => {
     const watcher = createConfigWatcher(testEntries, defaultOptions, mockServer, mockConsole)
     expect(mockWatcher.add).toHaveBeenCalledWith(expect.arrayContaining([
-      '/tmp/test-root/config.json',
-      '/tmp/test-root/subdir/config.json'
+      path.join('/tmp/test-root', 'config.json'),
+      path.join('/tmp/test-root/subdir', 'config.json')
     ]))
     expect(mockConsole.log).toHaveBeenCalledWith(
       expect.stringContaining('Watching')
